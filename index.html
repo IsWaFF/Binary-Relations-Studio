@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary Relations Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="relations.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> Binary Relations Studio</div>
+      <span class="course">Дискретная математика · БНТУ</span>
+    </div>
+  </header>
+  <main class="shell">
+    <h1>Анализатор бинарных отношений</h1>
+    <p class="intro">Задайте отношение на множестве A. Строка задаёт первый элемент пары, столбец — второй.</p>
+
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="input-title">
+        <h2 id="input-title">Исходная матрица</h2>
+        <div class="control-row">
+          <label for="size">Элементов
+            <select id="size">
+              <option>3</option><option selected>4</option><option>5</option><option>6</option>
+              <optgroup label="Больше элементов"><option>7</option><option>8</option></optgroup>
+            </select>
+          </label>
+          <label for="example">Пример
+            <select id="example">
+              <option value="chain">Цепочка</option>
+              <option value="equivalence">Эквивалентность</option>
+              <option value="order">Частичный порядок</option>
+              <option value="tolerance">Толерантность</option>
+              <option value="random">Случайное отношение</option>
+            </select>
+          </label>
+          <button type="button" class="button primary" id="load">Загрузить пример</button>
+        </div>
+        <form id="labels-form">
+          <label for="labels">Обозначения элементов через запятую</label>
+          <div class="input-group">
+            <input id="labels" type="text" value="A, B, C, D" required aria-describedby="label-error" autocomplete="off">
+            <button type="submit" class="button">Применить</button>
+          </div>
+          <p id="label-error" class="error" role="status" hidden></p>
+        </form>
+        <div class="matrix-toolbar">
+          <span id="pair-count"></span>
+          <button type="button" class="text-button" id="clear">Очистить матрицу</button>
+        </div>
+        <div class="matrix-scroll" id="source"></div>
+        <p class="hint">Нажмите на ячейку, чтобы добавить или убрать пару.</p>
+      </section>
+
+      <section class="panel analysis" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">Свойства отношения</h2>
+        <div id="properties"></div>
+        <div class="classification">
+          <h3>Тип отношения</h3>
+          <div id="types" class="types" aria-live="polite"></div>
+          <div id="classes-block" hidden>
+            <h3>Фактор-множество A / R</h3>
+            <p id="classes"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel closures" aria-labelledby="closure-title">
+        <h2 id="closure-title">Замыкания</h2>
+        <div class="closure-actions" role="group" aria-label="Вид замыкания">
+          <button type="button" class="button" data-kind="reflexive" aria-pressed="false">Рефлексивное</button>
+          <button type="button" class="button" data-kind="symmetric" aria-pressed="false">Симметричное</button>
+          <button type="button" class="button" data-kind="transitive" aria-pressed="false">Транзитивное</button>
+        </div>
+        <p id="closure-status" class="hint" role="status">Выберите замыкание. Результат появится здесь.</p>
+        <div class="matrix-scroll" id="result"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
