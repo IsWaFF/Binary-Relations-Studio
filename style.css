@@ -33,7 +33,8 @@ main { padding-block: 34px 40px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.12; letter-spacing: -.042em; }
 .intro { margin-block: 10px 24px; color: var(--muted); }
-.workspace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.editor { grid-row: 1 / 3; }
 .panel { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
 h2 { font-size: 21px; line-height: 1.2; margin-bottom: 16px; letter-spacing: -.025em; }
 h3 { font-size: 14px; }
@@ -84,11 +85,12 @@ button.bit:hover { box-shadow: inset 0 0 0 2px #7bb598; }
 .type { background: var(--green-light); border-radius: 5px; padding: 4px 8px; font-size: 13px; }
 #classes-block { margin-top: 12px; }
 #classes { margin-top: 4px; overflow-wrap: anywhere; }
-.closures { grid-column: 1 / -1; }
+.closures { grid-column: 2; }
 .closures .matrix-scroll { margin-top: 5px; }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 28px); }
   .workspace { grid-template-columns: minmax(0, 1fr); }
+  .editor, .closures { grid-row: auto; grid-column: auto; }
   .panel { padding: 16px; }
   .course { display: none; }
   .bit { width: 36px; height: 36px; }
