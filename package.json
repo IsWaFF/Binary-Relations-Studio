@@ -1,0 +1,11 @@
+{
+  "name": "binary-relations-studio",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "test:ui": "node checks/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

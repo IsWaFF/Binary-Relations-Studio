@@ -3,83 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Binary Relations Studio</title>
+  <title>Бинарные отношения · Binary Relations Studio</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="relations.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">R</span> Binary Relations Studio</div>
-      <span class="course">Дискретная математика · БНТУ</span>
+  <header>
+    <div class="shell masthead">
+      <div class="brand"><img src="mark.svg" width="36" height="32" alt="">Binary Relations Studio</div>
+      <div class="tools">
+        <button id="help" class="plain" aria-label="Как пользоваться" title="Как пользоваться">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+          <span>Как пользоваться</span>
+        </button>
+        <button id="print" class="plain" aria-label="Печать" title="Печать">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+          <span>Печать</span>
+        </button>
+      </div>
     </div>
   </header>
   <main class="shell">
-    <h1>Анализатор бинарных отношений</h1>
-    <p class="intro">Задайте отношение на множестве A. Строка задаёт первый элемент пары, столбец — второй.</p>
-
-    <div class="workspace">
-      <section class="panel editor" aria-labelledby="input-title">
-        <h2 id="input-title">Исходная матрица</h2>
-        <div class="control-row">
-          <label for="size">Элементов
+    <div class="page-title">
+      <h1>Бинарные отношения</h1>
+      <div class="examples">
+        <select id="example" aria-label="Пример">
+          <option value="chain">Цепочка</option>
+          <option value="equivalence">Эквивалентность</option>
+          <option value="order">Частичный порядок</option>
+          <option value="tolerance">Толерантность</option>
+          <option value="identity">Равенство</option>
+          <option value="random">Случайное отношение</option>
+        </select>
+        <button id="load" class="primary">Загрузить пример</button>
+      </div>
+    </div>
+    <noscript>Для расчётов включите JavaScript в браузере и откройте страницу заново.</noscript>
+    <div class="sheet">
+      <section class="work" aria-label="Матрицы отношения и замыкания">
+        <div class="controls">
+          <label class="dimension">Размер
             <select id="size">
-              <option>3</option><option selected>4</option><option>5</option><option>6</option>
-              <optgroup label="Больше элементов"><option>7</option><option>8</option></optgroup>
+              <option>3</option><option selected>4</option><option>5</option>
+              <option>6</option><option>7</option><option>8</option>
             </select>
           </label>
-          <label for="example">Пример
-            <select id="example">
-              <option value="chain">Цепочка</option>
-              <option value="equivalence">Эквивалентность</option>
-              <option value="order">Частичный порядок</option>
-              <option value="tolerance">Толерантность</option>
-              <option value="random">Случайное отношение</option>
-            </select>
-          </label>
-          <button type="button" class="button primary" id="load">Загрузить пример</button>
-        </div>
-        <form id="labels-form">
-          <label for="labels">Обозначения элементов через запятую</label>
-          <div class="input-group">
-            <input id="labels" type="text" value="A, B, C, D" required aria-describedby="label-error" autocomplete="off">
-            <button type="submit" class="button">Применить</button>
+          <button class="plain" id="rename" title="Изменить обозначения" aria-haspopup="dialog">
+            <span class="math" id="set"></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5L9 20l-6 1zM14 5l5 5"/></svg>
+          </button>
+          <div class="tools">
+            <button class="plain" id="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg>
+            </button>
+            <button class="plain" id="redo" aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6M20 11H10q-7 0-7 8"/></svg>
+            </button>
+            <button class="plain" id="clear" title="Очистить матрицу">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 14 12-12 8 8-11 11H9zM8 8l8 8M9 21h13"/></svg>
+              Очистить
+            </button>
           </div>
-          <p id="label-error" class="error" role="status" hidden></p>
-        </form>
-        <div class="matrix-toolbar">
-          <span id="pair-count"></span>
-          <button type="button" class="text-button" id="clear">Очистить матрицу</button>
         </div>
-        <div class="matrix-scroll" id="source"></div>
-        <p class="hint">Нажмите на ячейку, чтобы добавить или убрать пару.</p>
+        <div class="modes" role="group" aria-label="Вид замыкания">
+          <span>Замыкание</span>
+          <select id="mobile-kind" aria-label="Замыкание">
+            <option value="transitive">Транзитивное</option>
+            <option value="reflexive">Рефлексивное</option>
+            <option value="symmetric">Симметричное</option>
+          </select>
+          <button data-kind="transitive" aria-pressed="true">Транзитивное</button>
+          <button data-kind="reflexive" aria-pressed="false">Рефлексивное</button>
+          <button data-kind="symmetric" aria-pressed="false">Симметричное</button>
+        </div>
+        <div class="comparison">
+          <section aria-labelledby="input-title">
+            <div class="caption"><h2 id="input-title">Матрица R</h2><span id="pair-count"></span></div>
+            <div class="matrix-scroll" id="source"></div>
+            <p class="hint">Нажатие меняет 0 на 1 и обратно.</p>
+          </section>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+          <section aria-labelledby="result-title">
+            <div class="caption"><h2 id="result-title">Результат</h2><span id="added-count"></span></div>
+            <div class="matrix-scroll" id="result"></div>
+            <p class="hint" id="closure-status" role="status"></p>
+          </section>
+        </div>
+        <div class="action-row">
+          <p id="relation" class="math"></p>
+          <button id="apply">Применить замыкание</button>
+        </div>
       </section>
 
-      <section class="panel analysis" aria-labelledby="analysis-title">
-        <h2 id="analysis-title">Свойства отношения</h2>
+      <section class="analysis" aria-labelledby="properties-title">
+        <h2 id="properties-title">Свойства R</h2>
         <div id="properties"></div>
         <div class="classification">
           <h3>Тип отношения</h3>
-          <div id="types" class="types" aria-live="polite"></div>
+          <div id="types" aria-live="polite"></div>
           <div id="classes-block" hidden>
-            <h3>Фактор-множество A / R</h3>
-            <p id="classes"></p>
+            <h3>Фактор-множество</h3>
+            <p class="math">X / R = <span id="classes"></span></p>
           </div>
         </div>
       </section>
 
-      <section class="panel closures" aria-labelledby="closure-title">
-        <h2 id="closure-title">Замыкания</h2>
-        <div class="closure-actions" role="group" aria-label="Вид замыкания">
-          <button type="button" class="button" data-kind="reflexive" aria-pressed="false">Рефлексивное</button>
-          <button type="button" class="button" data-kind="symmetric" aria-pressed="false">Симметричное</button>
-          <button type="button" class="button" data-kind="transitive" aria-pressed="false">Транзитивное</button>
+      <section class="derivation" aria-labelledby="steps-title">
+        <div class="step-heading">
+          <h2 id="steps-title">По степеням</h2>
+          <span class="math" id="formula"></span>
         </div>
-        <p id="closure-status" class="hint" role="status">Выберите замыкание. Результат появится здесь.</p>
-        <div class="matrix-scroll" id="result"></div>
+        <div id="steps"></div>
       </section>
     </div>
   </main>
+
+  <dialog id="names" aria-labelledby="names-title">
+    <form id="labels-form">
+      <h2 id="names-title">Элементы множества X</h2>
+      <label for="labels" id="label-hint"></label>
+      <input id="labels" autocomplete="off" aria-describedby="label-error" spellcheck="false">
+      <p class="error" id="label-error" role="alert" hidden></p>
+      <div class="buttons">
+        <button type="button" data-close>Отмена</button>
+        <button class="primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="proof" aria-labelledby="proof-title">
+    <h2 id="proof-title"></h2>
+    <p id="proof-rule"></p>
+    <div class="math" id="proof-detail"></div>
+    <div class="buttons"><button data-close>Закрыть</button></div>
+  </dialog>
+  <dialog id="manual" aria-labelledby="help-title">
+    <h2 id="help-title">Как пользоваться</h2>
+    <p>Выберите размер множества X. Карандаш рядом с X позволяет переименовать элементы. Чтобы начать с готовой матрицы, выберите пример и нажмите «Загрузить пример».</p>
+    <p>Строка задаёт первый элемент пары, столбец задаёт второй. Нажмите на ноль, чтобы включить пару в R. Повторное нажатие уберёт её. Для перемещения по матрице используйте стрелки, для ввода подойдут 0, 1 или пробел.</p>
+    <p>Программа проверяет пять свойств исходного отношения. Раскройте строку свойства, чтобы увидеть условие проверки.</p>
+    <p>Выберите вид замыкания. Нажмите на единицу со знаком «+», чтобы увидеть обоснование. Кнопка «Применить замыкание» переносит результат в исходную матрицу.</p>
+    <p>Отменить изменение можно стрелкой назад или сочетанием Ctrl+Z. При перезагрузке страницы вернётся исходный пример.</p>
+    <div class="buttons"><button data-close>Закрыть</button></div>
+  </dialog>
 </body>
 </html>
