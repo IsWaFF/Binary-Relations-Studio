@@ -107,6 +107,26 @@ async function check(browser) {
   assert.equal(await count("#source .one"), 2);
   await page.click("#undo");
   assert.equal(await page.inputValue("#size"), "8");
+  await page.click("#rename");
+  await page.fill("#labels", Array.from("12345678", i => "Элемент" + i).join(", "));
+  await page.press("#labels", "Enter");
+  for (const id of ["source", "result"]) {
+    assert.ok(await page.locator("#" + id).evaluate(box => {
+      box.scrollLeft = box.scrollWidth;
+      const bounds = box.getBoundingClientRect();
+      const label = box.querySelector("tbody th").getBoundingClientRect();
+      const last = box.querySelector("tbody td:last-child .bit").getBoundingClientRect();
+      return box.scrollLeft > 0 && bounds.left <= label.left && label.right <= last.left && last.right <= bounds.right;
+    }), id);
+  }
+  await page.click("#cell-7-7");
+  for (let j = 6; j >= 0; j--) {
+    await page.keyboard.press("ArrowLeft");
+    assert.ok(await page.locator(`#cell-7-${j}`).evaluate(cell => {
+      const label = cell.closest("tr").querySelector("th").getBoundingClientRect();
+      return cell === document.activeElement && cell.getBoundingClientRect().left >= label.right;
+    }));
+  }
   assert.deepEqual(errors, []);
   console.log("Проверены офлайн-запуск, замыкания и их обоснования, типы, клавиатура и узкий экран.");
 }

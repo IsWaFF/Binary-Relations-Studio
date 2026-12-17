@@ -144,10 +144,20 @@ h3 { font-weight: 510; color: var(--quiet); font-size: 14px; margin-bottom: 4px;
 #added-count { font-weight: 550; color: var(--accent); }
 .matrix-scroll { overflow: auto; padding: 6px 6px 10px; }
 .matrix { margin-inline: auto; border-spacing: 5px; font-size: 18px; }
-.matrix th { padding: 0; font: 510 17px/1.25 var(--serif); white-space: nowrap; }
+.matrix th { padding: 0; font: 510 17px/1.25 var(--serif); }
 .matrix thead th { height: 26px; }
 .matrix tbody th { min-width: 26px; padding-right: 4px; }
 .matrix td { padding: 0; }
+@media screen {
+  .matrix th { max-width: 110px; overflow-wrap: break-word; }
+  .matrix tbody th, .matrix thead td {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+    box-shadow: -6px 0 var(--paper);
+  }
+}
 .bit {
   display: grid;
   place-items: center;
@@ -327,7 +337,7 @@ dialog input { width: 100%; margin-top: 12px; font-size: 16px; }
   .comparison { padding-block: 12px; grid-template-columns: minmax(0,1fr) 32px minmax(0,1fr); }
   .bit { min-width: 28px; min-height: 28px; background: white; color: var(--ink); border-color: var(--border); }
   .added { background: var(--highlight); border-color: var(--accent); }
-  .matrix th { white-space: normal; font-size: 12px; overflow-wrap: anywhere; }
+  .matrix th { font-size: 12px; overflow-wrap: anywhere; }
   .matrix { table-layout: fixed; width: 100%; border-spacing: 3px; }
   #relation { max-height: none; }
   .analysis { display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 0 18px; padding-block: 10px; border: 0; border-top: 1px solid var(--rule); }

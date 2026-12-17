@@ -78,6 +78,19 @@ function editKey(event, i, j) {
   $(`cell-${i + offset[0]}-${j + offset[1]}`)?.focus();
 }
 
+// При переходе с клавиатуры не прячем ячейку под закреплённым заголовком строки.
+for (const box of document.querySelectorAll(".matrix-scroll")) {
+  box.addEventListener("focusin", ({ target }) => {
+    if (!target.matches(".bit:focus-visible") || box.scrollWidth <= box.clientWidth) return;
+    const header = target.closest("tr").querySelector("th").getBoundingClientRect();
+    const cell = target.getBoundingClientRect();
+    const right = box.getBoundingClientRect().right;
+    const margin = 5; // Рамка фокуса и отступ.
+    if (cell.left < header.right + margin) box.scrollLeft += cell.left - header.right - margin;
+    else if (cell.right > right - margin) box.scrollLeft += cell.right - right + margin;
+  });
+}
+
 function matrixTable(values, editable) {
   const table = element("table", undefined, "matrix");
   table.setAttribute("aria-label", editable ? "Исходная матрица" : kinds[kind].name + " замыкание");
