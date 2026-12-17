@@ -94,6 +94,16 @@ header { border-bottom: 1px solid var(--rule); }
 .masthead { min-height: 64px; }
 .brand { font-weight: 600; font-size: 18px; letter-spacing: -.02em; }
 .masthead .tools { color: var(--quiet); }
+.repository {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  color: inherit;
+}
+.repository svg { fill: currentColor; stroke: none; }
+.repository:hover { color: var(--ink); background: var(--cell); }
 .page-title { padding-block: 26px; }
 h1, h2 { font-family: var(--serif); line-height: 1.15; font-weight: 550; }
 h1 { font-size: clamp(32px,3.3vw,44px); letter-spacing: -.02em; }
@@ -288,6 +298,7 @@ dialog input { width: 100%; margin-top: 12px; font-size: 16px; }
 @media (max-width: 675px) {
   .masthead { min-height: 56px; gap: 0; }
   .masthead .tools { gap: 0; }
+  .masthead button { width: 44px; }
   .masthead button span, .arrow, .modes span { display: none; }
   .brand { gap: 7px; font-size: 15px; }
   .brand img { width: 28px; }
@@ -313,6 +324,11 @@ dialog input { width: 100%; margin-top: 12px; font-size: 16px; }
   .modes span { display: block; margin-right: 4px; }
   .modes button { display: none; }
   #mobile-kind { display: block; color: var(--ink); padding: 8px; }
+}
+@media screen and (max-width: 359px) {
+  .brand { gap: 5px; font-size: 13px; }
+  .brand img { width: 22px; }
+  .masthead .tools { margin-right: -6px; }
 }
 @media (pointer: coarse) {
   .bit { min-width: max(44px, var(--side)); min-height: max(44px, var(--side)); }

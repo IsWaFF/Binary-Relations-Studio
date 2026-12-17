@@ -16,6 +16,10 @@ async function check(browser) {
   });
   await page.goto(pathToFileURL(resolve(__dirname, "../index.html")).href);
   await page.evaluate(() => document.fonts.ready);
+  const repository = page.getByRole("link", { name: /GitHub/ });
+  assert.equal(await repository.getAttribute("href"), "https://github.com/IsWaFF/Binary-Relations-Studio");
+  assert.equal(await repository.getAttribute("target"), "_blank");
+  assert.ok(await repository.isVisible());
 
   const count = selector => page.locator(selector).count();
   const content = selector => page.locator(selector).textContent();
@@ -100,6 +104,7 @@ async function check(browser) {
   for (const width of [1440, 1024, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 800 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await repository.click({ trial: true });
   }
   await page.selectOption("#mobile-kind", "reflexive");
   assert.equal(await count("#result .added"), 8);
